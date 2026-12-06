@@ -1,13 +1,14 @@
-import "../global.css";
-import { useEffect } from "react";
+import { ClerkLoaded, ClerkProvider } from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
+import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { ClerkLoaded, ClerkProvider } from '@clerk/expo'
-import { tokenCache } from '@clerk/expo/token-cache'
-import { useFonts } from "expo-font";
+import { useEffect } from "react";
+import { PreferencesProvider } from "../context/preferences-context";
+import "../global.css";
 
 SplashScreen.preventAutoHideAsync();
-const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 const requiredPublishableKey = (() => {
   if (!publishableKey) {
     throw new Error("Missing EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY environment variable");
@@ -36,11 +37,18 @@ export default function RootLayout() {
   return (
     <ClerkProvider publishableKey={requiredPublishableKey} tokenCache={tokenCache}>
       <ClerkLoaded>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="dashboard" />
-          <Stack.Screen name="insights" />
-        </Stack>
+        <PreferencesProvider>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: "fade_from_bottom",
+              animationDuration: 260,
+            }}
+          >
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="sign-in" />
+          </Stack>
+        </PreferencesProvider>
       </ClerkLoaded>
     </ClerkProvider>
   );

@@ -1,18 +1,8 @@
 import { neon } from "@neondatabase/serverless";
+import { ALL_CATEGORIES } from "../../constants/categories";
 import { getAuthenticatedClerkUserId } from "../../lib/server-auth";
 
-const ALLOWED_CATEGORIES = new Set([
-  "Food",
-  "Groceries",
-  "Transport",
-  "Bills",
-  "Other",
-  "Salary",
-  "Freelance",
-  "Gift",
-  "Refund",
-  "Income",
-]);
+const ALLOWED_CATEGORIES = new Set<string>(ALL_CATEGORIES);
 
 export async function POST(request: Request) {
   const clerkUserId = await getAuthenticatedClerkUserId(request);

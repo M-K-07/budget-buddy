@@ -39,7 +39,5 @@ export async function apiRequest<T>(
   return (await response.json()) as T;
 }
 
-export function currentMonthStart() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
-}
+// currentMonthStart moved to src/utils/money.ts — re-exported here for backward compat
+export { currentMonthStart } from "../utils/money";
